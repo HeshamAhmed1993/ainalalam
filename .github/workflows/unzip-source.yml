@@ -1,0 +1,21 @@
+name: Unzip app source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract source zip
+        run: |
+          unzip -o ainalalam-app-v3-source.zip
+          rm ainalalam-app-v3-source.zip
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract app source files" || echo "nothing to commit"
+          git push
