@@ -1,0 +1,6 @@
+import React,{useState} from 'react';
+export function FileCard({children,...props}:React.PropsWithChildren<any>){return <main {...props} className="app-shell">{children}</main>}
+export function FileButton({children,variant,...props}:React.PropsWithChildren<any>){return <button className="native-action" type="button" {...props}>{children}</button>}
+export function ButtonLink({children,variant,href}:React.PropsWithChildren<any>){return <a className="native-action" href={href} target="_blank" rel="noopener noreferrer">{children} ↗</a>}
+export function CopyButton({text,label}:any){const [result,setResult]=useState('');return <><FileButton onClick={async()=>{try{await navigator.clipboard.writeText(text);setResult('تم النسخ');}catch{setResult('ما قدرناش ننسخ الرابط.');}}}>{label}</FileButton><small role="status">{result}</small></>}
+export function useLocalState<T>(key:string,fallback:T){const [state,setState]=useState<T>(()=>{try{return JSON.parse(localStorage.getItem(key)??'null')??fallback}catch{return fallback}});const [message,setMessage]=useState('');function save(next:T){setState(next);try{localStorage.setItem(key,JSON.stringify(next));setMessage('')}catch{setMessage('session only')}}return [state,save,{ready:true,message}] as const;}
