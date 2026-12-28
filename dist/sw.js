@@ -1,4 +1,4 @@
-const NAME='ain-app-pilot-20261227-v17';
+const NAME='ain-app-pilot-20261228-v18';
 const ROOT=self.registration.scope;
 const SHELL=['./','./index.html','./app.js','./app.css','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png','./news.json'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(NAME).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
